@@ -13,6 +13,18 @@ String userPhone= request.getParameter("user_phone");
 String userAge  = request.getParameter("user_age");
 String userPw   = request.getParameter("user_pw");
 
+// 나이 파싱 — 빈 값이나 비숫자 입력 시 null 처리
+Integer ageVal = null;
+if (userAge != null && !userAge.trim().isEmpty()) {
+    try {
+        ageVal = Integer.parseInt(userAge.trim());
+    } catch (NumberFormatException e) {
+        if (conn != null) try { conn.close(); } catch (Exception ignore) {}
+        out.println("<script>alert('나이는 숫자만 입력 가능합니다.'); history.back();</script>");
+        return;
+    }
+}
+
 PreparedStatement pstmt = null;
 try {
     String sql;
@@ -21,7 +33,8 @@ try {
         pstmt = conn.prepareStatement(sql);
         pstmt.setString(1, userNm);
         pstmt.setString(2, userPhone);
-        pstmt.setInt(3, Integer.parseInt(userAge));
+        if (ageVal != null) pstmt.setInt(3, ageVal);
+        else                pstmt.setNull(3, java.sql.Types.INTEGER);
         pstmt.setString(4, userPw);
         pstmt.setString(5, userId);
     } else {
@@ -29,7 +42,8 @@ try {
         pstmt = conn.prepareStatement(sql);
         pstmt.setString(1, userNm);
         pstmt.setString(2, userPhone);
-        pstmt.setInt(3, Integer.parseInt(userAge));
+        if (ageVal != null) pstmt.setInt(3, ageVal);
+        else                pstmt.setNull(3, java.sql.Types.INTEGER);
         pstmt.setString(4, userId);
     }
     pstmt.executeUpdate();

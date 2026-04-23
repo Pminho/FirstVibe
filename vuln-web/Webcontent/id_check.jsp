@@ -17,11 +17,21 @@ if (id != null && !id.trim().isEmpty()) {
     PreparedStatement pstmt = null;
     ResultSet rs = null;
     try {
-        // [취약점] PreparedStatement 미사용 — SQL Injection 실습 포인트
+        // [취약점] PreparedStatement 미사용 — SQL Injection 실습 포인트 (user_db 조회)
         String sql = "SELECT user_id FROM user_db WHERE user_id='" + id + "'";
         pstmt = conn.prepareStatement(sql);
         rs = pstmt.executeQuery();
         if (rs.next()) exists = true;
+        rs.close(); pstmt.close();
+
+        if (!exists) {
+            // 승인 대기 중인 join_db도 확인 — 미체크 시 admin_proc.jsp 승인 단계에서 PK 충돌 발생
+            String sql2 = "SELECT join_id FROM join_db WHERE join_id=?";
+            pstmt = conn.prepareStatement(sql2);
+            pstmt.setString(1, id);
+            rs = pstmt.executeQuery();
+            if (rs.next()) exists = true;
+        }
     } catch (SQLException e) {
         // [취약점] 정보 노출
         out.println("<p style='color:red'>오류: " + e.getMessage() + "</p>");

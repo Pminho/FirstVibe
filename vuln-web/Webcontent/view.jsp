@@ -9,6 +9,13 @@
  * test 파라미터를 검증 없이 HTTP 응답 헤더에 삽입
  * 페이로드: test=Injected%0d%0aSet-Cookie:%20sessionid=hacked
  *
+ * ※ 재현 주의: Tomcat 8.5 이상은 헤더값의 CR/LF 문자를 자체 차단하여
+ *   IllegalArgumentException 또는 무시로 처리한다.
+ *   재현 방법:
+ *   1) Tomcat 7.x 이하 사용 (내장 필터 미적용)
+ *   2) 또는 Burp Suite 등 HTTP 프록시로 응답 패킷을 직접 조작
+ *   Tomcat 8.5/9 환경에서는 코드 레벨 취약점은 존재하나 런타임에서 차단될 수 있음.
+ *
  * [취약점] SQL Injection — no 파라미터 기반 조회수 업데이트 쿼리
  *
  * [취약점] XSS (Stored) — 게시글 내용을 HTML 인코딩 없이 출력

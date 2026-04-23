@@ -20,6 +20,11 @@ if (!"A".equals(session.getAttribute("user_auth"))) {
     response.sendRedirect("home.jsp");
     return;
 }
+// 관리자 비밀번호 재확인 — check_proc.jsp에서 admin_verified 세션이 설정된 경우에만 접근 허용
+if (!"Y".equals(session.getAttribute("admin_verified"))) {
+    response.sendRedirect("check_proc.jsp?redirect=admin_page.jsp");
+    return;
+}
 
 String search = request.getParameter("search");
 PreparedStatement pstmt = null;
