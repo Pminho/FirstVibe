@@ -3,7 +3,7 @@
 <%
 /*
  * 공통 DB 연결 파일
- * 모든 JSP에서 <%@ include file="/include/dbconn.jsp" %> 로 포함
+ * 모든 JSP에서 page include directive로 포함: @include file="/include/dbconn.jsp"
  *
  * [취약점] 정보 노출 (Information Disclosure)
  * DB 접속 정보(ID/PW)가 소스 코드에 하드코딩되어 있음
