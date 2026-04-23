@@ -26,12 +26,12 @@ OWASP Top 10 기반 웹 취약점 실습용 JSP 애플리케이션입니다.
 | 항목 | 내용 |
 |------|------|
 | 운영체제 | Windows 10/11 |
-| 웹 서버 | Apache Tomcat 8.5 또는 9.x |
+| 웹 서버 | Apache Tomcat 8.x |
 | 언어 | Java (JSP) |
-| 데이터베이스 | MySQL 5.7 이상 |
+| 데이터베이스 | MySQL 5.x |
 | DB 이름 | testdb |
 | DB 계정 | root / root (실습 전용) |
-| JDBC | com.mysql.cj.jdbc.Driver |
+| JDBC | com.mysql.jdbc.Driver |
 | 파일 업로드 | cos.jar (MultipartRequest) |
 
 ---
