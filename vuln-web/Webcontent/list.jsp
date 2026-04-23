@@ -21,14 +21,14 @@ String search = request.getParameter("search");
 String choice = request.getParameter("choice");
 if (choice == null || choice.isEmpty()) choice = "title";
 
-int page = 1;
+int pageNum = 1;
 try {
-    page = Integer.parseInt(request.getParameter("page"));
-    if (page < 1) page = 1;
+    pageNum = Integer.parseInt(request.getParameter("page"));
+    if (pageNum < 1) pageNum = 1;
 } catch (Exception ignore) {}
 
 int pageSize = 10;
-int offset   = (page - 1) * pageSize;
+int offset   = (pageNum - 1) * pageSize;
 
 PreparedStatement pstmt = null;
 ResultSet rs = null;
@@ -118,7 +118,7 @@ int totalPage = (int) Math.ceil((double) totalCount / pageSize);
 <%
 for (int i = 1; i <= totalPage; i++) {
 %>
-    <a href="list.jsp?page=<%= i %>&choice=<%= choice %>&search=<%= search != null ? search : "" %>"><%= i %></a>
+    <a href="list.jsp?page=<%= i %>&amp;choice=<%= choice %>&amp;search=<%= search != null ? search : "" %>"><%= i %></a>
 <%
 }
 %>
